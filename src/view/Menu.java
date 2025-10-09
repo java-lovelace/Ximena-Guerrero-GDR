@@ -8,7 +8,7 @@ public class Menu {
 
         do {
             // menu options for the button dialog
-            String[] options = {"Create Booking", "List Bookings", "Cancel Booking", "Find Booking", "List Bookings by room and date", "Create Room", "Update Room", "List Rooms", "Exit"};
+            String[] options = {"Create Booking", "List Bookings", "Cancel Booking", "Find Booking", "List Bookings by room and date", "Create Room", "Update Room",  "List Rooms","Delete Room", "Exit"};
             selection = JOptionPane.showOptionDialog(
                     null,
                     "Menu options",
@@ -53,14 +53,15 @@ public class Menu {
                     listRooms.displayListRooms();
                     break;
                 case 8:
+                    DeleteRoom deleteRoom = new DeleteRoom();
+                    deleteRoom.displayDeleteRoom();
+                    break;
+                case 9:
                     JOptionPane.showMessageDialog(null, "Thank you for using our services");
                     return;
                 default:
                     JOptionPane.showMessageDialog(null, "Invalid option");
-
             }
-        } while (selection != 6);
-
-
+        } while (selection != 9);
     }
 }
