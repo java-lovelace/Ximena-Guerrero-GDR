@@ -2,6 +2,7 @@ package dao;
 import domain.Booking;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
 import database.ConfigDB;
@@ -10,7 +11,7 @@ public class BookingDAO {
 
     public boolean create (Booking booking){
         Connection conn = ConfigDB.openConnection();
-        String sql = "INSERT INTO bookings (id_room, booking_date, start_time, end_time, booked) VALUES (?,?,?,?,?)";
+        String sql = "INSERT INTO bookings (id_room, book_date, start_time, end_time, booker) VALUES (?,?,?,?,?)";
 
         try (PreparedStatement ps = conn.prepareStatement(sql)){
             ps.setInt(1, booking.getId_room());
@@ -39,10 +40,10 @@ public class BookingDAO {
                 booking = new Booking();
                 booking.setId_booking(rs.getInt("id_booking"));
                 booking.setId_room(rs.getInt("id_room"));
-                booking.setBooking_date(rs.getDate("booking_date").toLocalDate());
+                booking.setBooking_date(rs.getDate("book_date").toLocalDate());
                 booking.setStart_time(rs.getTime("start_time").toLocalTime());
                 booking.setEnd_time(rs.getTime("end_time").toLocalTime());
-                booking.setBooked(rs.getString("booked"));
+                booking.setBooked(rs.getString("booker"));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -59,10 +60,10 @@ public class BookingDAO {
                 Booking booking = new Booking();
                 booking.setId_booking(rs.getInt("id_booking"));
                 booking.setId_room(rs.getInt("id_room"));
-                booking.setBooking_date(rs.getDate("booking_date").toLocalDate());
+                booking.setBooking_date(rs.getDate("book_date").toLocalDate());
                 booking.setStart_time(rs.getTime("start_time").toLocalTime());
                 booking.setEnd_time(rs.getTime("end_time").toLocalTime());
-                booking.setBooked(rs.getString("booked"));
+                booking.setBooked(rs.getString("booker"));
                 bookings.add(booking);
             }
         } catch (SQLException e) {
@@ -73,7 +74,7 @@ public class BookingDAO {
 
     public boolean update (Booking booking) {
         Connection conn = ConfigDB.openConnection();
-        String sql = "UPDATE bookings SET id_room = ?, booking_date = ?, start_time = ?, end_time = ?, booked = ? WHERE id_booking = ?";
+        String sql = "UPDATE bookings SET id_room = ?, book_date = ?, start_time = ?, end_time = ?, booker = ? WHERE id_booking = ?";
 
         try (PreparedStatement ps = conn.prepareStatement(sql)){
             ps.setInt(1, booking.getId_room());
@@ -91,11 +92,11 @@ public class BookingDAO {
         return true;
     }
 
-    public boolean delete (Booking booking) {
+    public boolean delete (int idBooking) {
         Connection conn = ConfigDB.openConnection();
         String sql = "DELETE FROM bookings WHERE id_booking = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)){
-            ps.setInt(1, booking.getId_booking());
+            ps.setInt(1, idBooking);
             ps.executeUpdate();
 
         } catch (SQLException e) {
@@ -105,22 +106,22 @@ public class BookingDAO {
         return true;
     }
 
-    public List<Booking> getByDateRoom (Date date, int id_room) {
+    public List<Booking> getByDateRoom (Date date, int idRoom) {
         Connection conn = ConfigDB.openConnection();
-        String sql = "SELECT * FROM bookings WHERE booking_date = ? AND id_room = ?";
+        String sql = "SELECT * FROM bookings WHERE book_date = ? AND id_room = ?";
         List<Booking> bookings = new ArrayList<>();
         try (PreparedStatement ps = conn.prepareStatement(sql)){
             ps.setDate(1, date);
-            ps.setInt(2, id_room);
+            ps.setInt(2, idRoom);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 Booking booking = new Booking();
                 booking.setId_booking(rs.getInt("id_booking"));
                 booking.setId_room(rs.getInt("id_room"));
-                booking.setBooking_date(rs.getDate("booking_date").toLocalDate());
+                booking.setBooking_date(rs.getDate("book_date").toLocalDate());
                 booking.setStart_time(rs.getTime("start_time").toLocalTime());
                 booking.setEnd_time(rs.getTime("end_time").toLocalTime());
-                booking.setBooked(rs.getString("booked"));
+                booking.setBooked(rs.getString("booker"));
                 bookings.add(booking);
             }
         } catch (SQLException e) {
@@ -128,4 +129,6 @@ public class BookingDAO {
         }
         return bookings;
     }
+
+
 }

@@ -14,7 +14,7 @@ public class SimpleDateCombo {
 
     public SimpleDateCombo() {
         int y = Year.now().getValue();
-        Integer[] years  = new Integer[]{ y, y + 1 };
+        Integer[] years  = new Integer[]{2020,2021,2022,2023,2024,2025,2026};
         Integer[] months = new Integer[]{ 1,2,3,4,5,6,7,8,9,10,11,12 };
 
         this.cbYear  = new JComboBox<>(years);

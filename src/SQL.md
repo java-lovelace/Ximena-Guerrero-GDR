@@ -1,5 +1,5 @@
-create database bookings_db;
-Use bookings_db;
+create database bookingsdb;
+Use bookingsdb;
 
 CREATE TABLE rooms (
 id_room INT PRIMARY KEY AUTO_INCREMENT,
@@ -16,4 +16,4 @@ booker VARCHAR(100) NOT NULL,
 FOREIGN KEY (id_room) REFERENCES rooms(id_room) ON DELETE CASCADE
 );
 
--- drop database bookings_db
+-- drop database bookingsdb

@@ -13,15 +13,15 @@ public class ConfigDB {
         if (objConnection == null) {
             try {
                 Class.forName("com.mysql.cj.jdbc.Driver");
-                String url = "jdbc:mysql://localhost:3306/booking_db";
+                String url = "jdbc:mysql://localhost:3306/bookingsdb";
                 String user = "root";
                 String password = "Qwe.123*";
 
                 objConnection = (Connection) DriverManager.getConnection(url, user, password);
             } catch (ClassNotFoundException error) {
-                System.out.println("driver no instalado" + error.getMessage());
+                System.out.println("driver not install" + error.getMessage());
             } catch (SQLException error) {
-                System.out.println(" error al conectar a la base de datos" + error.getMessage());
+                System.out.println("Error conection with the database" + error.getMessage());
             }
         }
         return objConnection;
@@ -36,7 +36,7 @@ public class ConfigDB {
                 }
             }
         } catch (SQLException error) {
-            System.out.println("error al cerrar la conexion" + error.getMessage());
+            System.out.println("Error close the conection" + error.getMessage());
         }
     }
 }

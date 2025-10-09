@@ -66,6 +66,7 @@ public class RoomDAO {
 
         try (PreparedStatement ps = conn.prepareStatement(sql)){
             ps.setString(1, room.getState());
+            ps.setInt(2,room.getId_room());
             ps.executeUpdate();
 
         } catch (SQLException e) {

@@ -70,4 +70,14 @@ public class Booking {
     public void setBooked(String booked) {
         this.booked = booked;
     }
+
+    @Override
+    public String toString() {
+        return  "Id booking: " + id_booking +
+                ", id room: " + id_room +
+                ", booking date: " + booking_date +
+                ", start time: " + start_time +
+                ", end time: " + end_time +
+                ", booked: '" + booked + '\'';
+    }
 }

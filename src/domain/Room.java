@@ -30,9 +30,7 @@ public class Room {
 
     @Override
     public String toString() {
-        return "Room{" +
-                "id_room=" + id_room +
-                ", state='" + state + '\'' +
-                '}';
+        return  "Id room: " + id_room +
+                ", state: '" + state + '\'';
     }
 }

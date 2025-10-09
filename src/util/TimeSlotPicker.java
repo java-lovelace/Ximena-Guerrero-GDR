@@ -15,8 +15,10 @@ public class TimeSlotPicker {
 
     // Create a time frame with start and end times
     public static class Frame {
-        private final LocalTime start;
-        private final LocalTime end;
+        private LocalTime start;
+        private LocalTime end;
+
+        public Frame() {}
 
         public Frame(LocalTime start, LocalTime end) {
             this.start = start;
@@ -71,7 +73,7 @@ public class TimeSlotPicker {
     }
 
     // Main method to choose a free time slot for a given date and room
-    public static Frame elegirUna(LocalDate date, int idRoom,
+    public static Frame askTimeSlot(LocalDate date, int idRoom,
                                   int minHour, int maxHour, int minutesDuration) {
 
         // Bring the bookings for that date and room
