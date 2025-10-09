@@ -12,10 +12,15 @@ public class ConfigDB {
     public static Connection openConnection() {
         if (objConnection == null) {
             try {
+                System.out.println("Drivers detectados por DriverManager:");
+                java.util.Enumeration<java.sql.Driver> drivers = DriverManager.getDrivers();
+                while (drivers.hasMoreElements()) {
+                    System.out.println(" - " + drivers.nextElement());
+                }
                 Class.forName("com.mysql.cj.jdbc.Driver");
                 String url = "jdbc:mysql://localhost:3306/bookingsdb";
                 String user = "root";
-                String password = "Qwe.123*";
+                String password = "1234";
 
                 objConnection = (Connection) DriverManager.getConnection(url, user, password);
             } catch (ClassNotFoundException error) {

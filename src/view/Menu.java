@@ -49,6 +49,8 @@ public class Menu {
                     updateRoom.displayUpdateRoom();
                     break;
                 case 7:
+                    ListRooms listRooms = new ListRooms();
+                    listRooms.displayListRooms();
                     break;
                 case 8:
                     JOptionPane.showMessageDialog(null, "Thank you for using our services");
