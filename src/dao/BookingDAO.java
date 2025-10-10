@@ -6,10 +6,11 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
 import database.ConfigDB;
+import errors.DataAccessException;
 
 public class BookingDAO {
 
-    public boolean create (Booking booking){
+    public boolean create (Booking booking) throws DataAccessException {
         Connection conn = ConfigDB.openConnection();
         String sql = "INSERT INTO bookings (id_room, book_date, start_time, end_time, booker) VALUES (?,?,?,?,?)";
 
@@ -22,13 +23,13 @@ public class BookingDAO {
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
+            throw new DataAccessException("Error inserting booking into database", e);
+
         }
         return true;
     }
 
-    public Booking findById(int id) {
+    public Booking findById(int id) throws DataAccessException {
         Connection conn = ConfigDB.openConnection();
         String sql = "SELECT * FROM bookings WHERE id_booking = ?";
         Booking booking = null;
@@ -46,11 +47,11 @@ public class BookingDAO {
                 booking.setBooked(rs.getString("booker"));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new DataAccessException("Error retrieving booking by ID", e);
         }
         return booking;
     }
-    public  List<Booking> findAll() {
+    public  List<Booking> findAll() throws DataAccessException {
         Connection conn = ConfigDB.openConnection();
         String sql = "SELECT * FROM bookings";
         List<Booking> bookings = new ArrayList<>();
@@ -67,7 +68,7 @@ public class BookingDAO {
                 bookings.add(booking);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new DataAccessException("Error retrieving all bookings", e);
         }
         return bookings;
     }
